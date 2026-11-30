@@ -29,9 +29,11 @@ The `research` group is **Research / Исследования** and contains Goo
 
 ### CV in TeXstudio
 
-Open [resume/cv.tex](../resume/cv.tex) in TeXstudio. Edit the text there, publication entries in [publications.bib](../resume/publications.bib), and formatting in [style.sty](../resume/style.sty). To rebuild the bibliography and PDF, run XeLaTeX, Biber, then XeLaTeX twice on `cv.tex` in TeXstudio.
+Open [resume/cv.tex](../resume/cv.tex) in TeXstudio. Edit the text there, publication entries in [publications.bib](../resume/publications.bib), and formatting in [style.sty](../resume/style.sty). Choose **Tools → Build & View** to rebuild the PDF with its publications. The command runs XeLaTeX, Biber, then XeLaTeX twice.
 
 Commit the edited sources and the resulting [resume/cv.pdf](../resume/cv.pdf) together. The site serves this PDF at `/resume/cv.pdf`. Put previous versions in `resume/archive/`, which stays local.
+
+For an application, create `resume/applications/<organization>/` and copy `cv.tex`, `style.sty`, and `publications.bib` into it from `resume/` or an existing application. Open the copied `cv.tex` in TeXstudio and choose **Tools → Build & View**. The PDF is saved beside that file. Git and the site build both ignore `resume/applications/`.
 
 ### Publications
 

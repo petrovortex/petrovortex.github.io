@@ -41,6 +41,7 @@ export default async function (config) {
   for (const ignored of ['README.md', 'docs/**', 'scripts/**', 'config/**', 'tests/**', 'vendor/**', 'node_modules/**', '.preview/**', '.github/**', 'assets/**']) config.ignores.add(ignored);
   config.addPassthroughCopy('assets');
   config.ignores.add('resume/archive/**');
+  config.ignores.add('resume/applications/**');
   config.ignores.add('resume/*.{md,html,njk,xml}');
   config.addPassthroughCopy('resume/cv.pdf');
   config.addWatchTarget('_config.yml');
