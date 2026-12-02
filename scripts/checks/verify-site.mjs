@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 import { parse } from 'yaml';
 
 const directory = path.resolve(process.argv[2] || '_site');
+const isFixtureSite = path.basename(directory) === 'fixture-site';
 const origin = 'https://petrovortex.github.io';
 const failures = [];
 async function walk(dir) {
@@ -52,7 +53,7 @@ for (const [file, doc] of docs) {
     }
   }
 }
-if (directory.endsWith('_site')) {
+if (!isFixtureSite) {
   const read = async file => new JSDOM(await fs.readFile(path.join(directory, file), 'utf8')).window.document;
   const home = await read('index.html');
   const ru = await read('ru/index.html');
@@ -95,6 +96,8 @@ if (directory.endsWith('_site')) {
     assert.equal(page.querySelector('.site-nav [aria-current]').dataset.section, 'publications');
     assert(page.querySelector('.language-nav a[href$="/publications/"]'));
   }
+  const social = parse(await fs.readFile('_data/social.yml', 'utf8'));
+  const configuredUrls = social.map(link => link.url).sort();
   for (const prefix of ['', 'ru/']) {
     const blogPage = await read(prefix + 'blog/index.html');
     const libraryPage = await read(prefix + 'library/index.html');
@@ -104,6 +107,8 @@ if (directory.endsWith('_site')) {
     assert.equal(libraryPage.querySelector('.page-heading .eyebrow').textContent, 'sapere aude');
     assert.equal(linksPage.querySelector('.page-heading .eyebrow').textContent, prefix ? 'Где меня найти' : 'Find me');
     assert(!linksPage.querySelector('.link-row .link-description'));
+    const visibleUrls = [...linksPage.querySelectorAll('.link-group .link-row')].map(link => link.getAttribute('href')).sort();
+    assert.deepEqual(visibleUrls, configuredUrls, 'Show the social links enabled in _data/social.yml');
     const research = linksPage.querySelector('#links-research').closest('section');
     assert.deepEqual([...research.querySelectorAll('.link-row strong')].map(el => el.textContent), ['Google Scholar', 'ORCID', 'GitHub']);
     for (const group of linksPage.querySelectorAll('.link-group')) {
@@ -160,7 +165,6 @@ if (directory.endsWith('_site')) {
   assert(lecture.querySelector('.article-cover .art-dark'));
   assert.equal((await read('blog/index.html')).querySelectorAll('.post-row').length, 1);
   assert((await read('blog/index.html')).querySelector('.post-preview .art-dark'));
-  assert((await read('links/index.html')).querySelector('a[href="https://www.youtube.com/@petrovortex"]'));
   for (const name of ['feed.xml', 'ru/feed.xml']) {
     const feed = new JSDOM(await fs.readFile(path.join(directory, name), 'utf8'), { contentType: 'application/xml' }).window.document;
     assert.equal(feed.querySelectorAll('entry').length, 1);
@@ -168,7 +172,7 @@ if (directory.endsWith('_site')) {
     assert(!feed.querySelector('content').textContent.includes('src="/'));
   }
 }
-if (directory.endsWith('fixture-site')) {
+if (isFixtureSite) {
   const list = new JSDOM(await fs.readFile(path.join(directory, 'blog/index.html'), 'utf8')).window.document;
   for (const slug of ['hidden-draft-en', 'future-post-en']) {
     await assert.rejects(fs.access(path.join(directory, slug, 'index.html')), { code: 'ENOENT' });
@@ -207,7 +211,7 @@ if (directory.endsWith('fixture-site')) {
   assert(library.querySelector('.notebook-row .card-preview img[src$="base_scheme.svg"]'), 'The list must use its separate thumbnail');
 
 }
-if (directory.endsWith('_site')) {
+if (!isFixtureSite) {
   const exports = JSON.parse(await fs.readFile('_data/downloads.json', 'utf8'));
   for (const [url, entry] of Object.entries(exports)) {
     const md = await fs.readFile(path.join(directory, entry.md), 'utf8');
