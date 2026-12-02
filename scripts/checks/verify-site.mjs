@@ -105,9 +105,10 @@ if (directory.endsWith('_site')) {
     assert.equal(linksPage.querySelector('.page-heading .eyebrow').textContent, prefix ? 'Где меня найти' : 'Find me');
     assert(!linksPage.querySelector('.link-row .link-description'));
     const research = linksPage.querySelector('#links-research').closest('section');
-    const competitions = linksPage.querySelector('#links-competitions').closest('section');
     assert.deepEqual([...research.querySelectorAll('.link-row strong')].map(el => el.textContent), ['Google Scholar', 'ORCID', 'GitHub']);
-    assert.deepEqual([...competitions.querySelectorAll('.link-row strong')].map(el => el.textContent), ['Kaggle', 'LeetCode']);
+    for (const group of linksPage.querySelectorAll('.link-group')) {
+      assert(group.querySelector('.link-row'), 'Hide empty groups on the Links page');
+    }
     for (const link of research.querySelectorAll('.link-row')) {
       assert.equal(link.target, '_blank');
       assert(link.querySelector('svg path[d]'));

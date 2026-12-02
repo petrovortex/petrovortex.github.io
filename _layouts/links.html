@@ -10,7 +10,11 @@ layout: default
   <a class="cv-link" href="{{ profile.cv | relativeUrl }}" target="_blank" rel="noopener noreferrer"><span>{{ t.cv }}</span>{{ icon('external') }}</a>
 </div>
 {% for group in ['research', 'personal', 'channels', 'competitions'] %}
+{% set groupLinks = social | filterBy('group', group) %}
+{% if groupLinks.length %}
 <section class="link-group" aria-labelledby="links-{{ group }}"><h2 id="links-{{ group }}" class="small-heading">{{ t['links_' + group] }}</h2>
-<div class="link-list">{% for profileLink in social | filterBy('group', group) %}
+<div class="link-list">{% for profileLink in groupLinks %}
 <div class="social-entry{% if profileLink.handle %} has-handle{% endif %}"><a class="link-row" href="{{ profileLink.url }}" target="_blank" rel="noopener noreferrer">{{ brandIcon(profileLink.icon) }}<span><strong>{{ profileLink.label }}</strong></span>{{ icon('external') }}</a>{% if profileLink.handle %}<button class="copy-handle" type="button" data-copy-handle="{{ profileLink.handle }}" title="{{ t.copy_username }}" aria-label="{{ t.copy_username }}: {{ profileLink.handle }}" hidden>{{ icon('copy') }}</button>{% endif %}</div>
-{% endfor %}</div></section>{% endfor %}
+{% endfor %}</div></section>
+{% endif %}
+{% endfor %}
