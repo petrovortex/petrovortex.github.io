@@ -4,7 +4,7 @@
 
 Open the files below in a text editor. Paths start in the site folder containing `package.json` and `_config.yml`. In YAML files, change existing values and preserve indentation; use spaces, not tabs.
 
-On this page: [Site data](#site-data) · [Publications](#publications) · [Timeline](#homepage-timeline) · [Photos](#homepage-photos) · [Presentation](#presentation) · [Integrations](#scope-and-existing-integrations) · [Credits](#credits-and-licenses)
+On this page: [Site data](#site-data) · [Publications](#publications) · [Timeline](#homepage-timeline) · [Photo](#homepage-photo) · [Presentation](#presentation) · [Integrations](#scope-and-existing-integrations) · [Credits](#credits-and-licenses)
 
 ## Site data
 
@@ -29,11 +29,13 @@ The `research` group is **Research / Исследования** and contains Goo
 
 ### CV in TeXstudio
 
-Open [resume/cv.tex](../resume/cv.tex) in TeXstudio. Edit the text there, publication entries in [publications.bib](../resume/publications.bib), and formatting in [style.sty](../resume/style.sty). Choose **Tools → Build & View** to rebuild the PDF with its publications. The command runs XeLaTeX, Biber, then XeLaTeX twice.
+Open [resume/cv.tex](../resume/cv.tex) in TeXstudio. Edit the text there, publication entries in [publications.bib](../resume/publications.bib), and formatting in [style.sty](../resume/style.sty). Under **Options → Configure TeXstudio → Build**, set **Default Compiler** to **PdfLaTeX** and **Default Bibliography Tool** to **BibTeX**. These settings apply to all documents that use the editor defaults.
+
+Press **F5** (Build & View) after editing the CV text. On the first build in a new folder, or after editing the bibliography, press **F5**, **F8** (Bibliography), then **F5**. Wait for each command to finish. The PDF is saved beside `cv.tex`.
 
 Commit the edited sources and the resulting [resume/cv.pdf](../resume/cv.pdf) together. The site serves this PDF at `/resume/cv.pdf`. Put previous versions in `resume/archive/`, which stays local.
 
-For an application, create `resume/applications/<organization>/` and copy `cv.tex`, `style.sty`, and `publications.bib` into it from `resume/` or an existing application. Open the copied `cv.tex` in TeXstudio and choose **Tools → Build & View**. The PDF is saved beside that file. Git and the site build both ignore `resume/applications/`.
+For an application, create `resume/applications/<organization>/` and copy `cv.tex`, `style.sty`, and `publications.bib` into it from `resume/` or an existing application. Open the copied `cv.tex` in TeXstudio and use the first-build sequence above. Git and the site build both ignore `resume/applications/`.
 
 ### Publications
 
@@ -56,16 +58,9 @@ Open `_data/profile.yml` and edit the entries under `timeline`. Each entry has `
 
 Entries appear in file order. Keep the newest events first. Use the event date in `date`; for a role spanning several years, use its start date and put the full range in `period`. Record admission and graduation as separate education milestones. Preserve the source's precision: do not add a month when only a year or season is known. The timeline is edited separately from the CV.
 
-### Homepage photos
+### Homepage photo
 
-Put the two image files under `assets/images/`. In `_data/profile.yml`, set `portrait` to the default image's site path and `portrait_alternate` to the second image's path. For example:
-
-```yaml
-portrait: /assets/images/portrait.jpg
-portrait_alternate: /assets/images/portrait-alternate.jpg
-```
-
-The first image also supplies the default social preview image. The alternate appears only after a visitor activates the portrait. Removing `portrait_alternate` leaves a static photo. The square crop is controlled by `.portrait-frame img` in `assets/css/style.css`; the source images are unchanged.
+Crop the photo to a square and replace `assets/images/portrait.jpg`. If you use another filename, set `portrait` in `_data/profile.yml` to its site path, such as `/assets/images/profile.jpg`. Both homepages and their link previews use this photo.
 
 ## Presentation
 

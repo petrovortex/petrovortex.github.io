@@ -59,18 +59,21 @@ if (!isFixtureSite) {
   const ru = await read('ru/index.html');
   assert.equal(home.documentElement.lang, 'en');
   assert.equal(ru.documentElement.lang, 'ru');
-  const { timeline } = parse(await fs.readFile('_data/profile.yml', 'utf8'));
+  const { timeline, portrait } = parse(await fs.readFile('_data/profile.yml', 'utf8'));
+  const socialImages = JSON.parse(await fs.readFile('_data/social_images.json', 'utf8'));
   for (const [page, prefix] of [[home, ''], [ru, '/ru']]) {
     assert.deepEqual([...page.querySelectorAll('.timeline li h3')].map(heading => heading.textContent),
       timeline.map(event => event.title[page.documentElement.lang]));
     assert.deepEqual([...page.querySelectorAll('.hero-navigation a')].map(a => new URL(a.getAttribute('href'), origin + prefix + '/').pathname), [prefix + '/blog/', prefix + '/library/', prefix + '/publications/', prefix + '/links/']);
-    assert(page.querySelector('.portrait-front[src$="main_page.jpg"]'));
-    assert(page.querySelector('.portrait-back[src$="main_page_back.jpg"]'));
-    assert.equal(page.querySelector('.portrait-toggle').getAttribute('aria-pressed'), 'false');
+    const portraits = page.querySelectorAll('.portrait-frame img');
+    assert.equal(portraits.length, 1);
+    assert.equal(portraits[0].getAttribute('src'), portrait);
+    assert(portraits[0].alt.trim());
+    assert(!portraits[0].closest('button, a, [role="button"]'));
     assert.equal(page.querySelectorAll('.header-settings .theme-toggle').length, 1);
     assert.equal(page.querySelector('.menu-toggle').getAttribute('aria-controls'), 'header-menu');
     assert(page.querySelector('.rainbow-toggle'));
-    assert(page.querySelector('meta[property="og:image"]').content.includes('/social/main_page-'));
+    assert.equal(new URL(page.querySelector('meta[property="og:image"]').content).pathname, socialImages[portrait].path);
     assert.equal(page.querySelector('meta[property="og:description"]').content, page.querySelector('.hero-bio').textContent.trim());
   }
   assert.equal(home.querySelectorAll('.post-row').length, 0);

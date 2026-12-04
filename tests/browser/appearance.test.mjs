@@ -2,29 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
-import { initPortrait } from '../../assets/js/portrait.js';
 import { initAccentTheme } from '../../assets/js/accent-theme.js';
 import { initTheme } from '../../assets/js/theme.js';
 import { initNavigation } from '../../assets/js/navigation.js';
 
-const texts = { portrait_flip: 'Flip photo', portrait_reset: 'First photo', rainbow_on: 'Rainbow', rainbow_off: 'Normal accents', light_mode: 'Light', dark_mode: 'Dark' };
+const texts = { rainbow_on: 'Rainbow', rainbow_off: 'Normal accents', light_mode: 'Light', dark_mode: 'Dark' };
 const rainbowMarkup = await fs.readFile('_includes/components/rainbow.html', 'utf8');
-
-test('portrait starts on the first photo and toggles both ways without changing the images', () => {
-  const dom = new JSDOM('<button class="portrait-toggle" aria-pressed="false" disabled><img src="first.jpg"><img src="second.jpg"></button>');
-  const doc = dom.window.document, button = doc.querySelector('button');
-  initPortrait(doc, texts);
-  assert.equal(button.disabled, false);
-  assert.equal(button.getAttribute('aria-pressed'), 'false');
-  button.click();
-  assert.equal(button.getAttribute('aria-pressed'), 'true');
-  assert.equal(button.getAttribute('aria-label'), texts.portrait_reset);
-  button.click();
-  assert.equal(button.getAttribute('aria-pressed'), 'false');
-  assert.equal(button.getAttribute('aria-label'), texts.portrait_flip);
-  assert.deepEqual([...doc.images].map(img => img.getAttribute('src')), ['first.jpg', 'second.jpg']);
-  dom.window.close();
-});
 
 function appearance({ blocked = false } = {}) {
   const dom = new JSDOM('<button class="theme-toggle" hidden></button><button class="rainbow-toggle" hidden>' + rainbowMarkup + '</button>', { url: 'https://example.com' });

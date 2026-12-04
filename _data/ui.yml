@@ -1,6 +1,5 @@
 en:
-  portrait_flip: "Tap to see another side of Aleksandr"
-  portrait_reset: "Return to the first photo"
+  portrait_alt: "Aleksandr Petrov in a red cap by a fountain"
   rainbow_on: "A little rainbow?"
   rainbow_off: "Return to the usual accents"
   light_mode: "Switch to light mode"
@@ -133,8 +132,7 @@ en:
   redirect: This page has moved.
   continue: Continue
 ru:
-  portrait_flip: "Нажмите, чтобы увидеть другую сторону Александра"
-  portrait_reset: "Вернуться к первому фото"
+  portrait_alt: "Александр Петров в красной кепке у фонтана"
   rainbow_on: "Добавим радугу?"
   rainbow_off: "Вернуть привычные цвета"
   light_mode: "Включить светлую тему"

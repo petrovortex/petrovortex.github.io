@@ -70,13 +70,8 @@ p { margin: 0 0 1em; }
 .hero-bio { font-size: 1.04rem; line-height: 1.85; color: var(--secondary, #53524c); max-width: 540px; margin-bottom: 12px; }
 .text-link { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-size: .85rem; font-weight: 500; background: none; border: 0; padding: 0; }
 .text-link:hover { text-decoration: underline; }
-.portrait-frame { grid-area: portrait; position: relative; margin: 0; width: 280px; height: 280px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 22px #0000000c; perspective: 900px; }
-.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; border-radius: 6px; }
-.portrait-images { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.65,.3,1); }
-.portrait-images img { position: absolute; inset: 0; backface-visibility: hidden; }
-.portrait-images .portrait-back { transform: rotateY(180deg); object-position: 50% 20%; }
-.portrait-toggle[aria-pressed="true"] .portrait-images { transform: rotateY(180deg); }
-.portrait-toggle:enabled:hover { border-color: var(--accent); }
+.portrait-frame { grid-area: portrait; margin: 0; width: 280px; height: 280px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 22px #0000000c; }
+.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 .timeline-section { border-top: 1px solid var(--line); padding-top: 34px; }
 .section-intro { margin-bottom: 30px; }
 .section-intro h2 { font-size: 1.15rem; margin: 0 0 6px; }

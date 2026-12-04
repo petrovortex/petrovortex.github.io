@@ -76,7 +76,7 @@ Choose a task:
 | Change profile data, links, language text, or integrations | [Configuration](docs/configuration.md) |
 | Edit the CV and publish its PDF | [CV in TeXstudio](docs/configuration.md#cv-in-texstudio) |
 | Add or edit a publication | [Publication list](docs/configuration.md#publications) |
-| Replace the homepage photos | [Portrait settings](docs/configuration.md#homepage-photos) |
+| Replace the homepage photo | [Portrait settings](docs/configuration.md#homepage-photo) |
 | Understand sorting, likes, sharing, RSS, or caching | [Site behavior](docs/site-features.md) |
 | Find code or decide where a new file belongs | [Repository architecture](docs/architecture.md) |
 | Run checks or prepare a publication | [Development and publishing](docs/development.md) |

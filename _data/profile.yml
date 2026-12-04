@@ -1,6 +1,5 @@
 name: Aleksandr Petrov
-portrait: /assets/images/main_page.jpg
-portrait_alternate: /assets/images/main_page_back.jpg
+portrait: /assets/images/portrait.jpg
 cv: /resume/cv.pdf
 timeline:
   - date:

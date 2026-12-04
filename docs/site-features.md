@@ -14,9 +14,7 @@ The theme follows the device preference initially. The header toggle stores a li
 
 At widths up to 860 CSS pixels, Blog and Library stay in the header. Publications, Links, language, and theme controls move into a compact dropdown, with a divider before the controls. Opening it does not move the page. Below 360 pixels, Blog and Library also move into the menu; the name and menu button remain visible. Escape, clicking outside, or tabbing out closes the menu.
 
-The homepage portrait switches between two photos when clicked or activated with Enter/Space. Opening the page starts with the default photo. Without JavaScript, that photo remains visible.
-
-The static, text-sized rainbow emoji beside the footer copyright toggles optional accent colours, independently of light/dark mode. This choice persists across pages in browser storage; clicking again restores the usual accents. There are no rainbow animations or pointer effects. Body text and page surfaces keep the main theme's colours. Reduced-motion preferences disable the photo-flip transition.
+The footer rainbow switch is temporarily hidden. To show it again, remove `hidden` from the `span` around `.rainbow-toggle` in `_layouts/default.html`. Previously saved rainbow accents still apply in light and dark mode.
 
 ## Sorting and topics
 

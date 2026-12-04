@@ -35,6 +35,7 @@
 
 # Файлы bibtex
 *.bcf
+*-blx.bib
 *.run.xml
 
 # Файлы для minted (подсветка синтаксиса)

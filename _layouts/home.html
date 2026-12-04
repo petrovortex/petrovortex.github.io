@@ -8,14 +8,9 @@ layout: default
     <p class="eyebrow"><span class="little-line" aria-hidden="true"></span>{{ t.intro_label }}</p>
     <h1 id="greeting">{{ t.greeting }}</h1>
   </div>
-  {% if profile.portrait_alternate %}
-  <button class="portrait-frame portrait-toggle" type="button" aria-pressed="false" aria-label="{{ t.portrait_flip }}" title="{{ t.portrait_flip }}" disabled>
-    <span class="portrait-images" aria-hidden="true">
-      <img class="portrait-front" src="{{ profile.portrait | relativeUrl }}" width="1368" height="1824" alt="" fetchpriority="high">
-      <img class="portrait-back" src="{{ profile.portrait_alternate | relativeUrl }}" width="1368" height="1824" alt="" decoding="async">
-    </span>
-  </button>
-  {% else %}<figure class="portrait-frame"><img src="{{ profile.portrait | relativeUrl }}" width="1368" height="1824" alt="Aleksandr Petrov" fetchpriority="high"></figure>{% endif %}
+  <figure class="portrait-frame">
+    <img src="{{ profile.portrait | relativeUrl }}" width="886" height="886" alt="{{ t.portrait_alt }}" fetchpriority="high">
+  </figure>
   <div class="hero-copy">
     <p class="hero-bio">{{ t.bio }}</p>
     <div class="hero-navigation">{{ t.bio_navigation | markdown | safe }}</div>

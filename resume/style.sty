@@ -13,7 +13,12 @@
   headsep=0bp,
   footskip=22bp
 ]{geometry}
-\RequirePackage{fontspec}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{lmodern}
+\else
+  \RequirePackage{fontspec}
+\fi
 \RequirePackage{xcolor}
 \RequirePackage{enumitem}
 \RequirePackage{fancyhdr}
@@ -40,6 +45,9 @@
 
 % --- Fonts & Language-Specific Sizing ---------------------------------------
 \newcommand{\cv@setenglishfonts}{%
+  \ifPDFTeX
+  \renewcommand{\familydefault}{\sfdefault}%
+  \else
   \setmainfont{lmsans10-regular.otf}[
     BoldFont        = lmsans10-bold.otf,
     ItalicFont      = lmsans10-oblique.otf,
@@ -53,6 +61,7 @@
       {Size = 15.5-,   Font = lmsans17-regular.otf, BoldFont = lmsans10-bold.otf, ItalicFont = lmsans17-oblique.otf}
     }
   ]%
+  \fi
   \newcommand{\cvbodyfont}{\fontsize{9.9626bp}{12bp}\selectfont}%
   \newcommand{\cvsmallfont}{\fontsize{8.9664bp}{10.959bp}\selectfont}%
   \newcommand{\cvsecfont}{\fontsize{14.3462bp}{16bp}\selectfont}%
@@ -82,7 +91,7 @@
 \cv@loadfonts
 \RequirePackage{csquotes}
 \RequirePackage[
-  backend=biber,
+  backend=bibtex,
   style=numeric,
   sorting=none,
   maxbibnames=99,
@@ -91,6 +100,7 @@
   doi=false,
   isbn=false
 ]{biblatex}
+\AtBeginDocument{\nocite{*}}
 
 % --- Bibliography Formatting (publications.bib) -----------------------------
 \newcommand{\cvhighlightauthor}[1]{\def\cv@highlightfamily{#1}}
@@ -142,7 +152,6 @@
 
 \newcommand{\printcvpublications}[1][]{%
   \cv@aftersecfalse
-  \nocite{*}%
   \ifblank{#1}{%
     \printbibliography[heading=none,env=cvbib]%
   }{%

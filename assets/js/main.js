@@ -1,6 +1,5 @@
 import { initTheme } from './theme.js';
 import { initNavigation } from './navigation.js';
-import { initPortrait } from './portrait.js';
 import { initAccentTheme } from './accent-theme.js';
 import { initExternalLinks } from './external-links.js';
 import { initContact, initScrollTop } from './contact.js';
@@ -52,7 +51,6 @@ document.querySelectorAll('[data-share]').forEach(button => button.addEventListe
 }));
 initTheme(document, texts);
 initAccentTheme(document, texts);
-initPortrait(document, texts);
 initContact({ texts });
 initScrollTop();
 initExternalLinks();
