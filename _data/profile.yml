@@ -22,7 +22,7 @@ timeline:
       ru: Окончание магистратуры с отличием
     place:
       en: Moscow Institute of Physics and Technology
-      ru: МФТИ · Прикладная математика и физика
+      ru: ФАЛТ МФТИ, прикладная математика и физика
     detail:
       en: "Advisor: Prof. Victor F. Kopiev. GPA: 4.9/5.0."
       ru: "Научный руководитель: проф. В. Ф. Копьёв. Средний балл: 4,9/5,0."
@@ -65,10 +65,10 @@ timeline:
       ru: Сентябрь 2023
     title:
       en: MS admission and merit scholarship
-      ru: Поступление в МФТИ
+      ru: Поступление в магистратуру
     place:
       en: MIPT, Applied Mathematics & Physics
-      ru: Магистратура · Прикладная математика и физика
+      ru: ФАЛТ МФТИ, прикладная математика и физика
     detail:
       en: Government Graduate Merit Scholarship (Full Tuition & State Academic Stipend).
       ru: Бюджетное место и государственная академическая стипендия.
@@ -80,7 +80,7 @@ timeline:
       ru: Окончание бакалавриата
     place:
       en: Moscow Institute of Physics and Technology
-      ru: МФТИ · Прикладная математика и физика
+      ru: ФАЛТ МФТИ, прикладная математика и физика
     detail:
       en: "Advisor: Prof. Victor F. Kopiev. GPA: 4.7/5.0."
       ru: "Научный руководитель: проф. В. Ф. Копьёв. Средний балл: 4,7/5,0."
@@ -176,10 +176,19 @@ timeline:
       ru: Сентябрь 2018
     title:
       en: BS admission and merit scholarship
-      ru: Поступление в МФТИ
+      ru: Поступление в бакалавриат
     place:
       en: MIPT, Applied Mathematics & Physics
-      ru: Бакалавриат · ФАЛТ · Прикладная математика и физика
+      ru: ФАЛТ МФТИ, прикладная математика и физика
     detail:
       en: Government Undergraduate Merit Scholarship (Full Tuition & State Academic Stipend).
       ru: Бюджетное место и государственная академическая стипендия.
+  - date:
+      en: Jun 2018
+      ru: Июнь 2018
+    title:
+      en: High school graduation
+      ru: Окончание школы
+    place:
+      en: Stroykeramika Secondary School No. 1
+      ru: Школа № 1, пгт Стройкерамика
