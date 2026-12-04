@@ -20,39 +20,3 @@ items:
       preview_image_dark: /assets/images/banners/efficient-ml-01-preview-dark.svg
       image_alt: "Accuracy versus resource cost, compressed model weights, and deployment on a chip."
       copyright_year: 2026
-  - id: onigiri-whats-next-for-ai-en
-    source: 001 Present notes/Onigiri's streams/What's Next for AI — Extended Podcast Dialogue.md
-    destination: content/_notes/en/onigiri-whats-next-for-ai-en.md
-    collect_references: true
-    metadata:
-      title: "What's Next for AI? — Extended Podcast Dialogue"
-      lang: en
-      lang_ref: onigiri-whats-next-for-ai
-      notebook: onigiri
-      order: 1
-      description: Onigiri’s stream on the changing capabilities of AI, adapted as a dialogue with Antigravity.
-      permalink: /library/onigiri/whats-next-for-ai/
-      image: /assets/images/banners/onigiri.svg
-      image_dark: /assets/images/banners/onigiri-dark.svg
-      image_alt: A studio microphone and two audio waveforms.
-      preview_image: /assets/images/banners/onigiri-preview.svg
-      preview_image_dark: /assets/images/banners/onigiri-preview-dark.svg
-      math: true
-  - id: onigiri-whats-next-for-ai-ru
-    source: 001 Present notes/Onigiri's streams/Что будет дальше с ИИ — Расширенный диалог.md
-    destination: content/_notes/ru/onigiri-whats-next-for-ai-ru.md
-    collect_references: true
-    metadata:
-      title: "Что будет дальше с ИИ? — Расширенный диалог"
-      lang: ru
-      lang_ref: onigiri-whats-next-for-ai
-      notebook: onigiri
-      order: 1
-      description: Стрим Onigiri о том, как меняются возможности ИИ, в форме диалога с Antigravity.
-      permalink: /ru/library/onigiri/whats-next-for-ai/
-      image: /assets/images/banners/onigiri.svg
-      image_dark: /assets/images/banners/onigiri-dark.svg
-      image_alt: Студийный микрофон и две звуковые волны.
-      preview_image: /assets/images/banners/onigiri-preview.svg
-      preview_image_dark: /assets/images/banners/onigiri-preview-dark.svg
-      math: true

@@ -41,6 +41,11 @@ for (const [file, doc] of docs) {
   const preview = new URL(meta('og:image'));
   assert(/\.(png|jpe?g|webp|gif)$/i.test(preview.pathname), file + ': preview must be a raster image');
   if (preview.origin === origin) await fs.access(path.join(directory, decodeURIComponent(preview.pathname)));
+  for (const formula of doc.querySelectorAll('.article-body .math-inline, .article-body .math-display')) {
+    const delimiter = formula.classList.contains('math-display') ? '$$' : '$';
+    const tex = formula.querySelector('svg').getAttribute('aria-label');
+    assert.equal(formula.dataset.mathSource, delimiter + tex + delimiter, file + ': compiled formula is missing its exact Markdown source');
+  }
   for (const el of doc.querySelectorAll('a[href], img[src], script[src], link[rel="stylesheet"]')) {
     const url = new URL(el.getAttribute('href') || el.getAttribute('src'), doc.URL);
     if (url.origin !== origin) continue;
@@ -148,21 +153,6 @@ if (!isFixtureSite) {
     assert.equal(post.querySelectorAll('.footnote-item').length, 5);
     assert.equal(post.querySelector('#references').parentElement, post.querySelector('.article-body'));
   }
-  for (const prefix of ['', 'ru/']) {
-    const notebookPath = '/' + prefix + 'library/onigiri/';
-    const listing = await read(prefix + 'library/index.html');
-    assert(listing.querySelector(`.notebook-row a[href="${notebookPath}"]`));
-    const podcast = await read(prefix + 'library/onigiri/index.html');
-    assert(podcast.querySelector(`a[href="${notebookPath}whats-next-for-ai/"]`));
-    const episode = await read(prefix + 'library/onigiri/whats-next-for-ai/index.html');
-    assert(episode.querySelector('.breadcrumbs a[href="' + notebookPath + '"]'));
-    assert(episode.querySelector('.article-body img[src^="/assets/imported/"]'));
-    for (const formula of episode.querySelectorAll('.math-inline, .math-display')) {
-      const delimiter = formula.classList.contains('math-display') ? '$$' : '$';
-      const tex = formula.querySelector('svg').getAttribute('aria-label');
-      assert.equal(formula.dataset.mathSource, delimiter + tex + delimiter, 'Compiled formula is missing its exact Markdown source');
-    }
-  }
   assert.equal(lecture.querySelectorAll('.article-downloads a').length, 2);
   assert.equal(lecture.querySelectorAll('.article-cover').length, 1);
   assert(lecture.querySelector('.article-cover .art-dark'));
@@ -185,6 +175,7 @@ if (isFixtureSite) {
   const fixtureDownloads = JSON.parse(await fs.readFile(path.join(directory, '../fixture-source/_data/downloads.json'), 'utf8'));
   assert(!fixtureDownloads['/hidden-draft-en/'] && !fixtureDownloads['/future-post-en/']);
   const firstNote = new JSDOM(await fs.readFile(path.join(directory, 'library/example/first/index.html'), 'utf8')).window.document;
+  assert(firstNote.querySelector('.breadcrumbs a[href="/library/example/"]'));
   assert(firstNote.querySelector('.article-body').textContent.includes('{{ user.name }}'));
   assert(firstNote.querySelector('.article-body').textContent.includes('{% if example %}'));
   assert.equal(firstNote.querySelector('.math-inline').dataset.mathSource, '$a_1^2 + b_1^2$');
@@ -200,11 +191,13 @@ if (isFixtureSite) {
   assert(article.querySelector('.article-cover img[alt="Inputs and output of the project"]'));
   assert(article.querySelector('.article-cover figcaption'));
   const notebook = new JSDOM(await fs.readFile(path.join(directory, 'library/example/index.html'), 'utf8')).window.document;
+  assert(notebook.querySelector('a[href="/library/example/first/"]'));
   assert(!notebook.querySelector('.notebook-materials').open);
   assert.deepEqual([...notebook.querySelectorAll('.notebook-materials a')].map(a => [a.textContent, a.getAttribute('href')]), [
     ['Notebook website', 'https://example.com/notebook'], ['Slides', 'https://example.com/notebook/slides'],
   ]);
   const library = new JSDOM(await fs.readFile(path.join(directory, 'library/index.html'), 'utf8')).window.document;
+  assert(library.querySelector('.notebook-row a[href="/library/example/"]'));
   assert.equal(notebook.querySelectorAll('.article-cover').length, 1);
   assert(notebook.querySelector('.article-cover .art-light[src$="favicon-ap.png"][alt="Uploaded raster cover"]'));
   assert(notebook.querySelector('.article-cover .art-dark[src$="favicon-ap.png"]'));
