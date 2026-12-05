@@ -1,0 +1,49 @@
+- label: Telegram
+  icon: telegram
+  group: personal
+  url: https://t.me/petrovortex
+- label: X / Twitter
+  icon: x
+  group: personal
+  url: https://x.com/petrovortex
+# - label: Discord
+#   icon: discord
+#   group: personal
+#   url: https://discord.com/channels/@me
+#   handle: petrovortex
+# - label: YouTube
+#   icon: youtube
+#   group: channels
+#   url: https://www.youtube.com/@petrovortex
+- label: Instagram
+  icon: instagram
+  group: channels
+  url: https://instagram.com/petrovortex
+# - label: Substack
+#   icon: substack
+#   group: channels
+#   url: https://substack.com/@petrovortex
+- label: Telegram
+  icon: telegram
+  group: channels
+  url: https://t.me/open_notes
+- label: Google Scholar
+  icon: googlescholar
+  group: research
+  url: https://scholar.google.com/citations?user=Q4GgIPMAAAAJ&hl=en
+- label: ORCID
+  icon: orcid
+  group: research
+  url: https://orcid.org/0009-0001-6354-7463
+- label: GitHub
+  icon: github
+  group: research
+  url: https://github.com/petrovortex
+# - label: Kaggle
+#   icon: kaggle
+#   group: competitions
+#   url: https://www.kaggle.com/petrovortex
+# - label: LeetCode
+#   icon: leetcode
+#   group: competitions
+#   url: https://leetcode.com/u/petrovortex/

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ lang }}">
+<title>Open Notes · Aleksandr Petrov</title>
+<link href="{{ page.url | absoluteUrl }}" rel="self"/>
+<link href="{{ blog_url | absoluteUrl }}"/>
+<id>{{ blog_url | absoluteUrl }}</id>
+<updated>{{ site.time | isoDate }}</updated>
+<author><name>Aleksandr Petrov</name></author>
+{% set feedPosts = collections.posts | filterBy('data.lang', lang) | without('data.redirect_to') | sort(true, false, 'date') %}
+{% for post in feedPosts %}{% if loop.index <= 50 %}
+<entry>
+<title>{{ post.data.title }}</title>
+<link href="{{ post.url | absoluteUrl }}"/>
+<id>{{ post.url | absoluteUrl }}</id>
+<published>{{ post.date | isoDate }}</published>
+<updated>{{ (post.data.last_modified_at or post.date) | isoDate }}</updated>
+<summary type="html">{{ post.data.excerpt }}</summary>
+{% set absoluteRoot = '/' | absoluteUrl %}
+<content type="html" xml:base="{{ post.url | absoluteUrl }}">{{ post.templateContent | replace('href="/', 'href="' + absoluteRoot) | replace('src="/', 'src="' + absoluteRoot) }}</content>
+</entry>{% endif %}{% endfor %}
+</feed>

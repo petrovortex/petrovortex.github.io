@@ -1,0 +1,2 @@
+{% from "components/icon.html" import icon %}
+{% if download %}<nav class="article-downloads" aria-label="{{ t.download }}"><span>{{ t.download }}</span>{% if download.pdf %}<a href="{{ download.pdf | relativeUrl }}" download>PDF {{ icon('arrow') }}</a>{% endif %}{% if download.md %}<a href="{{ download.md | relativeUrl }}" download>Markdown {{ icon('arrow') }}</a>{% endif %}</nav>{% endif %}

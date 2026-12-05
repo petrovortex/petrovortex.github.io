@@ -1,0 +1,3 @@
+{% macro banner(name) %}
+{% set bannerPath = '/assets/images/banners/' + name %}<div class="page-banner themed-art" aria-hidden="true"><img class="art-light" src="{{ (bannerPath + '.svg') | relativeUrl }}" width="960" height="260" alt="" decoding="async"><img class="art-dark" src="{{ (bannerPath + '-dark.svg') | relativeUrl }}" width="960" height="260" alt="" decoding="async"></div>
+{% endmacro %}

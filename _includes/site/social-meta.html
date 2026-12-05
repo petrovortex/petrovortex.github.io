@@ -1,0 +1,36 @@
+{% set previewTitle = title or site.title %}
+{% set previewDescription = description or excerpt %}
+{% if not previewDescription %}
+  {% if layout == 'blog' %}{% set previewDescription = t.blog_intro %}
+  {% elif layout == 'library' %}{% set previewDescription = t.library_intro %}
+  {% elif layout == 'links' %}{% set previewDescription = t.links_intro %}
+  {% else %}{% set previewDescription = t.bio %}{% endif %}
+{% endif %}
+{% set previewDescription = previewDescription | markdown | striptags | normalizeWhitespace %}
+{% set previewSource = image %}
+{% if not previewSource %}
+  {% if banner %}{% set previewSource = '/assets/images/banners/' + banner + '.svg' %}
+  {% elif layout == 'blog' or layout == 'library' %}{% set previewSource = '/assets/images/banners/' + layout + '.svg' %}
+  {% else %}{% set previewSource = preview_image or profile.portrait %}{% endif %}
+{% endif %}
+{% set previewAsset = social_images[previewSource] %}
+{% set previewImage = (previewAsset.path or previewSource) | absoluteUrl %}
+{% set previewAlt = image_alt or previewTitle %}
+{% set previewCard = 'summary_large_image' %}
+{% if previewSource == profile.portrait %}{% set previewAlt = profile.name %}{% set previewCard = 'summary' %}{% endif %}
+<meta name="description" content="{{ previewDescription }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ previewTitle }}">
+<meta property="og:description" content="{{ previewDescription }}">
+<meta property="og:url" content="{{ canonicalPath | absoluteUrl }}">
+<meta property="og:type" content="{{ 'article' if layout == 'post' or layout == 'note' else 'website' }}">
+<meta property="og:locale" content="{{ 'ru_RU' if lang == 'ru' else 'en_US' }}">
+<meta property="og:image" content="{{ previewImage }}">
+<meta property="og:image:alt" content="{{ previewAlt }}">
+{% if previewAsset.type %}<meta property="og:image:type" content="{{ previewAsset.type }}">{% endif %}
+{% if previewAsset.width %}<meta property="og:image:width" content="{{ previewAsset.width }}"><meta property="og:image:height" content="{{ previewAsset.height }}">{% endif %}
+<meta name="twitter:card" content="{{ previewCard }}">
+<meta name="twitter:title" content="{{ previewTitle }}">
+<meta name="twitter:description" content="{{ previewDescription }}">
+<meta name="twitter:image" content="{{ previewImage }}">
+<meta name="twitter:image:alt" content="{{ previewAlt }}">
