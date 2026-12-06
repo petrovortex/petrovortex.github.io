@@ -63,15 +63,15 @@ p { margin: 0 0 1em; }
 .page-shell { width: min(100% - 64px, 820px); margin: 0 auto; padding: 70px 0 82px; min-height: calc(100vh - 340px); }
 .eyebrow { display: flex; align-items: center; gap: 10px; text-transform: uppercase; font-size: .65rem; font-weight: 550; letter-spacing: .14em; color: var(--muted); margin: 0 0 22px; }
 .little-line { width: 24px; height: 1px; background: var(--accent); display: inline-block; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; grid-template-areas: "heading portrait" "copy portrait"; align-items: center; column-gap: 48px; padding: 12px 0 62px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) min(38%, 19rem); grid-template-areas: "heading portrait" "copy portrait"; align-items: center; column-gap: 48px; padding: 12px 0 62px; }
 .hero-heading { grid-area: heading; align-self: end; }
 .hero-copy { grid-area: copy; align-self: start; min-width: 0; }
 .hero h1 { font-size: clamp(2rem, 3.6vw, 2.65rem); margin-bottom: 20px; }
 .hero-bio { font-size: 1.04rem; line-height: 1.85; color: var(--secondary, #53524c); max-width: 540px; margin-bottom: 12px; }
 .text-link { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-size: .85rem; font-weight: 500; background: none; border: 0; padding: 0; }
 .text-link:hover { text-decoration: underline; }
-.portrait-frame { grid-area: portrait; margin: 0; width: 280px; height: 280px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 22px #0000000c; }
-.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.portrait-frame { grid-area: portrait; margin: 0; }
+.portrait-frame img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .timeline-section { border-top: 1px solid var(--line); padding-top: 34px; }
 .section-intro { margin-bottom: 30px; }
 .section-intro h2 { font-size: 1.15rem; margin: 0 0 6px; }
@@ -283,7 +283,7 @@ summary::-webkit-details-marker { display: none; }
   .hero-heading { text-align: center; }
   .hero-heading .eyebrow { justify-content: center; margin-bottom: 16px; }
   .hero h1 { font-size: clamp(2rem, 6vw, 2.65rem); margin: 0; }
-  .portrait-frame { justify-self: center; width: min(100%, 280px); height: auto; aspect-ratio: 1; }
+  .portrait-frame { justify-self: center; width: min(100%, 19rem); }
   .hero-bio { font-size: 1rem; }
   .hero-navigation { font-size: .95rem; }
   .page-shell { width: calc(100% - 48px); padding: 48px 0 60px; }
@@ -348,14 +348,14 @@ summary::-webkit-details-marker { display: none; }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper:#1d1e1c; --ink:#eeeae2; --muted:#b0aca2; --line:#3a3c37;
-  --accent:#e28f79; --soft:#292b27; --secondary:#d0ccc2; --portrait-paper:#37382f;
+  --accent:#e28f79; --soft:#292b27; --secondary:#d0ccc2;
   --header-paper:rgba(29,30,28,.96);
 }
 :root[data-theme="light"] { color-scheme:light; }
 @media(prefers-color-scheme:dark) {
   :root:not([data-theme]) {
     color-scheme:dark; --paper:#1d1e1c; --ink:#eeeae2; --muted:#b0aca2; --line:#3a3c37;
-    --accent:#e28f79; --soft:#292b27; --secondary:#d0ccc2; --portrait-paper:#37382f; --header-paper:rgba(29,30,28,.96);
+    --accent:#e28f79; --soft:#292b27; --secondary:#d0ccc2; --header-paper:rgba(29,30,28,.96);
   }
 }
 .theme-toggle { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; padding:7px; border:1px solid var(--line); border-radius:50%; background:transparent; flex-shrink:0; }
@@ -477,7 +477,6 @@ summary::-webkit-details-marker { display: none; }
   :root[data-accent="rainbow"] .social-entry:nth-child(3n) a { --rainbow-link: var(--rainbow-blue); }
   :root[data-accent="rainbow"] .little-line,
   :root[data-accent="rainbow"] :is(.site-nav,.menu-pages) a[aria-current]::after { background: var(--rainbow-ribbon); }
-  :root[data-accent="rainbow"] .portrait-frame { border-color: var(--rainbow-purple); }
   :root[data-accent="rainbow"] :is(a, button, summary) { transition: color .18s ease, border-color .18s ease; }
   :root[data-accent="rainbow"] :is(a, button, summary):hover { color: var(--rainbow-purple); }
 }
