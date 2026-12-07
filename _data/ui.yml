@@ -66,16 +66,14 @@ en:
   skip: Skip to content
   unavailable: Translation not available yet
   intro_label: Main page
-  greeting: Hi, I'm Aleksandr.
+  greeting: Hi, I'm Aleksandr!
   bio: "Here you’ll find:"
   bio_navigation: |-
     - [Blog](./blog/) — my projects and thoughts.
-    - [Library](./library/) — my notes, organized into notebooks.
     - [Publications](./publications/) — my research papers, conference abstracts, and theses.
     - [Links](./links/) to my profiles and channels.
   cv: Curriculum vitae
   timeline: Along the way
-  timeline_intro: Selected milestones in my work and education.
   links_kicker: Find me
   contact: Get in touch
   blog_title: Open Notes
@@ -199,16 +197,14 @@ ru:
   skip: Перейти к содержимому
   unavailable: Перевод пока не готов
   intro_label: Главная страница
-  greeting: Привет, я Александр.
+  greeting: Привет, я Александр!
   bio: "Здесь вы найдете:"
   bio_navigation: |-
     - [Блог](./blog/) — мои проекты и мысли.
-    - [Библиотека](./library/) — мои заметки, собранные в блокноты.
     - [Публикации](./publications/) — мои научные статьи, тезисы и дипломные работы.
     - [Ссылки](./links/) на мои профили и каналы.
   cv: Резюме
   timeline: Мой путь
-  timeline_intro: Избранные эпизоды моей работы и учёбы.
   links_kicker: Где меня найти
   contact: На связи
   blog_title: Open Notes
@@ -258,7 +254,9 @@ ru:
   notebook_empty: Заметки для этого блокнота готовятся к публикации.
   previous: Предыдущая заметка
   next: Следующая заметка
-  links_intro: "Есть вопрос? Не стесняйся написать, один раз живем (наверное). И на тгк подписывайся! :)"
+  links_intro: |-
+    Есть вопрос? Не стесняйся написать, один раз живем (наверное).
+    И на тгк подписывайся! :)
   email: Почта
   rss: RSS-лента
   feed_intro: Новые публикации Александра Петрова.

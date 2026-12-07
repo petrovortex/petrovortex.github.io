@@ -10,15 +10,16 @@ layout: default
   </div>
   <figure class="portrait-frame">
     <img src="{{ profile.portrait | relativeUrl }}" width="886" height="886" alt="{{ t.portrait_alt }}" fetchpriority="high">
+    <figcaption><a href="mailto:{{ site.email }}" target="_blank" rel="noopener noreferrer">{{ site.email }}</a></figcaption>
   </figure>
   <div class="hero-copy">
     <p class="hero-bio">{{ t.bio }}</p>
     <div class="hero-navigation">{{ t.bio_navigation | markdown | safe }}</div>
-    <a class="text-link cv-link" href="{{ profile.cv | relativeUrl }}" target="_blank" rel="noopener noreferrer">{{ t.cv }} {{ icon('arrow') }}</a>
+    <a class="text-link cv-link" href="{{ profile.cv | relativeUrl }}" target="_blank" rel="noopener noreferrer">{{ t.cv }} {{ icon('external') }}</a>
   </div>
 </section>
 <section class="timeline-section" aria-labelledby="timeline-heading">
-  <div class="section-intro"><h2 id="timeline-heading">{{ t.timeline }}</h2><p>{{ t.timeline_intro }}</p></div>
+  <h2 id="timeline-heading">{{ t.timeline }}</h2>
   <ol class="timeline">{% for event in profile.timeline %}
     <li>
       <span class="timeline-date">{{ event.date[lang] }}</span>

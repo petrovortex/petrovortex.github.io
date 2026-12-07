@@ -27,6 +27,7 @@ for (const file of htmlFiles) {
   if (doc.body.textContent.includes('[[')) failures.push(file + ': unresolved wiki links');
 }
 for (const [file, doc] of docs) {
+  assert(!doc.querySelector('.site-header a[data-section="library"], .footer-top a[href$="/library/"], .hero-navigation a[href$="/library/"]'), file + ': library in site navigation');
   const meta = name => doc.querySelector('meta[property="' + name + '"], meta[name="' + name + '"]')?.content;
   for (const button of doc.querySelectorAll('a.cv-link')) {
     assert.equal(button.getAttribute('href'), '/resume/cv.pdf', file + ': CV must link directly to the PDF');
@@ -58,7 +59,21 @@ for (const [file, doc] of docs) {
     }
   }
 }
+function assertListingControls(listing) {
+  assert.deepEqual([...listing.querySelectorAll('.listing-controls option')].map(option => option.value), ['date', 'updated', 'views', 'likes', 'title']);
+  assert(listing.querySelector('.listing-card .card-actions [data-count="views"]'));
+  assert(listing.querySelector('.listing-card .card-actions [data-like]'));
+  assert(listing.querySelector('.listing-card .card-actions .share-menu'));
+  assert(listing.querySelector('.share-options a[href^="mailto:"]'));
+  assert(!listing.querySelector('[data-share="native"]'));
+}
 if (!isFixtureSite) {
+  const publicPaths = files.map(file => path.relative(directory, file).replaceAll('\\', '/'));
+  const libraryFiles = publicPaths.filter(file =>
+    /^(ru\/)?library\//.test(file) ||
+    file.startsWith('assets/downloads/note-') ||
+    /^assets\/images\/(social|banners)\/(library|efficient-ml)[.-]/.test(file));
+  assert.deepEqual(libraryFiles, [], 'Library pages, downloads and artwork must stay out of the public build');
   const read = async file => new JSDOM(await fs.readFile(path.join(directory, file), 'utf8')).window.document;
   const home = await read('index.html');
   const ru = await read('ru/index.html');
@@ -69,7 +84,7 @@ if (!isFixtureSite) {
   for (const [page, prefix] of [[home, ''], [ru, '/ru']]) {
     assert.deepEqual([...page.querySelectorAll('.timeline li h3')].map(heading => heading.textContent),
       timeline.map(event => event.title[page.documentElement.lang]));
-    assert.deepEqual([...page.querySelectorAll('.hero-navigation a')].map(a => new URL(a.getAttribute('href'), origin + prefix + '/').pathname), [prefix + '/blog/', prefix + '/library/', prefix + '/publications/', prefix + '/links/']);
+    assert.deepEqual([...page.querySelectorAll('.hero-navigation a')].map(a => new URL(a.getAttribute('href'), origin + prefix + '/').pathname), [prefix + '/blog/', prefix + '/publications/', prefix + '/links/']);
     const portraits = page.querySelectorAll('.portrait-frame img');
     assert.equal(portraits.length, 1);
     assert.equal(portraits[0].getAttribute('src'), portrait);
@@ -82,14 +97,6 @@ if (!isFixtureSite) {
     assert.equal(page.querySelector('meta[property="og:description"]').content, page.querySelector('.hero-bio').textContent.trim());
   }
   assert.equal(home.querySelectorAll('.post-row').length, 0);
-  const library = await read('library/index.html');
-  const notebook = await read('library/efficient-ml/index.html');
-  assert(library.querySelector('.notebook-row a[href="/library/efficient-ml/"]'));
-  assert(!library.querySelector('.card-source'));
-  const materials = notebook.querySelector('.notebook-materials');
-  assert(materials && !materials.open);
-  assert.equal(materials.querySelector('summary').textContent.trim(), 'Notebook materials');
-  assert.deepEqual([...materials.querySelectorAll('a')].map(a => a.getAttribute('href')), ['https://efficientml.ai/']);
   const blog = await read('blog/index.html');
   const publications = await read('publications/index.html');
   const publicationsRu = await read('ru/publications/index.html');
@@ -100,7 +107,7 @@ if (!isFixtureSite) {
     assert(page.querySelector('.page-banner .art-light[src$="/publications.svg"]'));
     assert(page.querySelector('.page-banner .art-dark[src$="/publications-dark.svg"]'));
     assert.equal(page.querySelector('.publication-list').lang, 'en');
-    assert.deepEqual([...page.querySelectorAll('.site-nav a')].map(a => a.dataset.section), ['blog', 'library', 'publications', 'links']);
+    assert.deepEqual([...page.querySelectorAll('.site-nav a')].map(a => a.dataset.section), ['blog', 'publications', 'links']);
     assert.equal(page.querySelector('.site-nav [aria-current]').dataset.section, 'publications');
     assert(page.querySelector('.language-nav a[href$="/publications/"]'));
   }
@@ -108,11 +115,9 @@ if (!isFixtureSite) {
   const configuredUrls = social.map(link => link.url).sort();
   for (const prefix of ['', 'ru/']) {
     const blogPage = await read(prefix + 'blog/index.html');
-    const libraryPage = await read(prefix + 'library/index.html');
     const linksPage = await read(prefix + 'links/index.html');
     assert.equal(blogPage.querySelector('.page-heading h1').textContent, 'Open Notes');
     assert.equal(blogPage.querySelector('.page-heading .eyebrow').textContent, prefix ? 'Блог' : 'Blog');
-    assert.equal(libraryPage.querySelector('.page-heading .eyebrow').textContent, 'sapere aude');
     assert.equal(linksPage.querySelector('.page-heading .eyebrow').textContent, prefix ? 'Где меня найти' : 'Find me');
     assert(!linksPage.querySelector('.link-row .link-description'));
     const visibleUrls = [...linksPage.querySelectorAll('.link-group .link-row')].map(link => link.getAttribute('href')).sort();
@@ -127,37 +132,20 @@ if (!isFixtureSite) {
       assert(link.querySelector('svg path[d]'));
     }
   }
-  const sortOptions = doc => [...doc.querySelectorAll('.listing-controls option')].map(option => [option.value, option.textContent]);
-  assert.deepEqual(sortOptions(library), sortOptions(blog));
-  assert.deepEqual(sortOptions(blog).map(([value]) => value), ['date', 'updated', 'views', 'likes', 'title']);
-  for (const listing of [library, blog]) {
-    assert(listing.querySelector('.listing-card .card-actions [data-count="views"]'));
-    assert(listing.querySelector('.listing-card .card-actions [data-like]'));
-    assert(listing.querySelector('.listing-card .card-actions .share-menu'));
-    assert(listing.querySelector('.share-options a[href^="mailto:"]'));
-    assert(!listing.querySelector('[data-share="native"]'));
-    assert(listing.querySelector('.card-preview .art-light').getAttribute('src').endsWith('-preview.svg'));
-    assert(listing.querySelector('.card-preview .art-dark').getAttribute('src').endsWith('-preview-dark.svg'));
-  }
-  const efficientMLCard = library.querySelector('a[href="/library/efficient-ml/"]').closest('.notebook-row');
-  assert.equal(efficientMLCard.querySelector('.card-actions [data-stats-id]').dataset.statsId, notebook.querySelector('[data-stats-id]').dataset.statsId);
-  assert(notebook.querySelector('.chapter-preview .art-light').getAttribute('src').endsWith('efficient-ml-01-preview.svg'));
-  assert(notebook.querySelector('.chapter-preview .art-dark'));
-  assert(!library.querySelector('[data-article-id]'), 'Library visits must not count as notebook views');
-  const lecture = await read('library/efficient-ml/lecture-1-introduction/index.html');
-  assert(!lecture.querySelector('.reader-header .source-credit'));
+  assertListingControls(blog);
+  assert(blog.querySelector('.card-preview .art-light').getAttribute('src').endsWith('-preview.svg'));
+  assert(blog.querySelector('.card-preview .art-dark').getAttribute('src').endsWith('-preview-dark.svg'));
   for (const [file, label] of [['dls-agent-en/index.html', 'Post'], ['dls-agent-ru/index.html', 'Пост']]) {
     const post = await read(file);
     assert.equal(post.querySelector('.reader-header .eyebrow').textContent, label);
+    assert(post.querySelector('.article-downloads a[href$=".md"]'));
+    assert(post.querySelector('.article-downloads a[href$=".pdf"]'));
     assert.equal(post.querySelectorAll('.references-section').length, 1);
     assert.equal(post.querySelectorAll('.footnote-item').length, 5);
     assert.equal(post.querySelector('#references').parentElement, post.querySelector('.article-body'));
   }
-  assert.equal(lecture.querySelectorAll('.article-downloads a').length, 2);
-  assert.equal(lecture.querySelectorAll('.article-cover').length, 1);
-  assert(lecture.querySelector('.article-cover .art-dark'));
-  assert.equal((await read('blog/index.html')).querySelectorAll('.post-row').length, 1);
-  assert((await read('blog/index.html')).querySelector('.post-preview .art-dark'));
+  assert.equal(blog.querySelectorAll('.post-row').length, 1);
+  assert(blog.querySelector('.post-preview .art-dark'));
   for (const name of ['feed.xml', 'ru/feed.xml']) {
     const feed = new JSDOM(await fs.readFile(path.join(directory, name), 'utf8'), { contentType: 'application/xml' }).window.document;
     assert.equal(feed.querySelectorAll('entry').length, 1);
@@ -176,6 +164,9 @@ if (isFixtureSite) {
   assert(!fixtureDownloads['/hidden-draft-en/'] && !fixtureDownloads['/future-post-en/']);
   const firstNote = new JSDOM(await fs.readFile(path.join(directory, 'library/example/first/index.html'), 'utf8')).window.document;
   assert(firstNote.querySelector('.breadcrumbs a[href="/library/example/"]'));
+  assert(!firstNote.querySelector('.reader-header .source-credit'));
+  assert.equal(firstNote.querySelectorAll('.article-cover').length, 1);
+  assert(firstNote.querySelector('.article-cover .art-dark'));
   assert(firstNote.querySelector('.article-body').textContent.includes('{{ user.name }}'));
   assert(firstNote.querySelector('.article-body').textContent.includes('{% if example %}'));
   assert.equal(firstNote.querySelector('.math-inline').dataset.mathSource, '$a_1^2 + b_1^2$');
@@ -192,12 +183,19 @@ if (isFixtureSite) {
   assert(article.querySelector('.article-cover figcaption'));
   const notebook = new JSDOM(await fs.readFile(path.join(directory, 'library/example/index.html'), 'utf8')).window.document;
   assert(notebook.querySelector('a[href="/library/example/first/"]'));
+  assert(notebook.querySelector('.chapter-preview .art-light[src$="-preview.svg"]'));
+  assert(notebook.querySelector('.chapter-preview .art-dark[src$="-preview-dark.svg"]'));
   assert(!notebook.querySelector('.notebook-materials').open);
+  assert.equal(notebook.querySelector('.notebook-materials summary').textContent.trim(), 'Notebook materials');
   assert.deepEqual([...notebook.querySelectorAll('.notebook-materials a')].map(a => [a.textContent, a.getAttribute('href')]), [
     ['Notebook website', 'https://example.com/notebook'], ['Slides', 'https://example.com/notebook/slides'],
   ]);
   const library = new JSDOM(await fs.readFile(path.join(directory, 'library/index.html'), 'utf8')).window.document;
-  assert(library.querySelector('.notebook-row a[href="/library/example/"]'));
+  assertListingControls(library);
+  assert.equal(library.querySelector('.page-heading .eyebrow').textContent, 'sapere aude');
+  assert(!library.querySelector('.card-source, [data-article-id]'));
+  const card = library.querySelector('a[href="/library/example/"]').closest('.notebook-row');
+  assert.equal(card.querySelector('.card-actions [data-stats-id]').dataset.statsId, notebook.querySelector('[data-stats-id]').dataset.statsId);
   assert.equal(notebook.querySelectorAll('.article-cover').length, 1);
   assert(notebook.querySelector('.article-cover .art-light[src$="favicon-ap.png"][alt="Uploaded raster cover"]'));
   assert(notebook.querySelector('.article-cover .art-dark[src$="favicon-ap.png"]'));

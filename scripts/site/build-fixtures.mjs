@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const source = path.join(root, '.preview/fixture-source');
@@ -21,7 +21,8 @@ for (const directory of [source, output]) {
 await fs.mkdir(source, { recursive: true });
 await fs.mkdir(path.join(source, 'resume'));
 await fs.copyFile(path.join(root, 'resume/cv.pdf'), path.join(source, 'resume/cv.pdf'));
-for (const name of ['_config.yml', 'eleventy.config.js', '_layouts', '_includes', '_data', 'assets', 'pages', 'scripts', 'config', 'package.json']) {
+await fs.writeFile(path.join(source, '_config.yml'), stringify({ ...config, publish_library: true }));
+for (const name of ['eleventy.config.js', '_layouts', '_includes', '_data', 'assets', 'pages', 'scripts', 'config', 'package.json']) {
   await fs.cp(path.join(root, name), path.join(source, name), { recursive: true });
 }
 for (const name of ['_posts', '_notebooks', '_notes']) {

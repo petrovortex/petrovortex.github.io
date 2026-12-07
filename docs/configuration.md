@@ -15,6 +15,7 @@ On this page: [Site data](#site-data) · [Publications](#publications) · [Timel
 | Portrait, CV link, career timeline | [_data/profile.yml](../_data/profile.yml) | Both languages use the same CV |
 | Social profiles, platform names, groups, and icons | [_data/social.yml](../_data/social.yml) | Used by Links and the footer; group IDs are `personal`, `channels`, `research`, and `competitions`. Links show platform names without descriptions |
 | Publication citations and their order | [_data/publications.yml](../_data/publications.yml) | One shared list for the English and Russian pages; see [Publications](#publications) |
+| Library publication | [_config.yml](../_config.yml) | `publish_library: false` excludes Library pages and note downloads from the local preview and public build |
 | Reader-message handles | [_data/contact.yml](../_data/contact.yml) | Separate from public profile links; email comes from `_config.yml` |
 | Selected vault files | [config/obsidian-imports.yml](../config/obsidian-imports.yml) | Selects vault notes and sets their publication properties |
 | Notebook description, topics, status, attribution | Its file in [_notebooks](../content/_notebooks/) | See [notebook fields](content-reference.md#notebook-fields) |
@@ -67,9 +68,9 @@ Crop the photo to a square and replace `assets/images/portrait.jpg`. If you use 
 | Area | Source |
 | --- | --- |
 | Layout, colors, spacing, dark theme, responsive rules | [assets/css/style.css](../assets/css/style.css) |
-| Homepage, Blog, Library, Publications, and Links page metadata | `pages/en/` and `pages/ru/`; explicit `permalink` fields preserve their public URLs |
+| Homepage, Blog, Publications, and Links page metadata | `pages/en/` and `pages/ru/` hold both language versions |
 | Shared header/footer and page metadata | [_layouts/default.html](../_layouts/default.html) |
-| Blog and Library list rows | [_layouts/blog.html](../_layouts/blog.html), [_layouts/library.html](../_layouts/library.html) |
+| Blog list rows | [_layouts/blog.html](../_layouts/blog.html) |
 | Shared publication list | [_layouts/publications.html](../_layouts/publications.html) |
 | Shared reader and contents layout | [_includes/article/reader.html](../_includes/article/reader.html) |
 | Uploaded banners and thumbnails | Content image settings; see [Artwork](banner-design.md#assign-artwork) |

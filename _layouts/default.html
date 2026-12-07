@@ -2,7 +2,7 @@
 {% set lang = lang or 'en' %}{% set t = ui[lang] %}{% set base = '/ru' if lang == 'ru' else '' %}
 {% set canonicalPath = redirect_to or page.url %}
 {% set translations = collections.all | filterBy('data.lang_ref', lang_ref) %}
-{% set sections = ['blog', 'library', 'publications', 'links'] %}
+{% set sections = ['blog', 'publications', 'links'] %}
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>

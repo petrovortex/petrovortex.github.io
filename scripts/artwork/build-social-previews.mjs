@@ -29,10 +29,11 @@ export async function buildSocialPreviews(root) {
   const config = parse(await fs.readFile(path.join(root, '_config.yml'), 'utf8'));
   const profile = parse(await fs.readFile(path.join(root, '_data/profile.yml'), 'utf8'));
   const sources = new Set([profile.portrait]);
-  const files = [...await walk(collectionsRoot(root, config)), ...await walk(path.join(root, 'pages'))];
+  const contentRoot = collectionsRoot(root, config);
+  const files = [...await walk(config.publish_library === false ? path.join(contentRoot, '_posts') : contentRoot), ...await walk(path.join(root, 'pages'))];
   for (const file of files.filter(file => /\.(md|html)$/.test(file))) {
     const { data } = frontmatter(await fs.readFile(file, 'utf8'));
-    if (data.redirect_to || data.published === false) continue;
+    if (data.redirect_to || data.published === false || (config.publish_library === false && data.layout === 'library')) continue;
     sources.add(previewSource(data, profile.portrait));
   }
   const index = {};

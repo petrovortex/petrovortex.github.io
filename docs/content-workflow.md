@@ -105,7 +105,7 @@ The importer preserves the attachment's bytes under `assets/imported/<lang_ref>/
 
 ## Downloadable editions
 
-Each published, non-redirect blog post and note gets a Markdown edition during web preparation and a PDF edition during full export. Preview preserves the last generated PDF; a new article has no PDF link until its PDF has been generated. Future-dated articles are skipped. Notebooks do not get combined notebook downloads.
+Each published, non-redirect blog post gets a Markdown edition during web preparation and a PDF edition during full export. Preview preserves the last generated PDF; a new article has no PDF link until its PDF has been generated. Future-dated articles are skipped. With `publish_library: false` in `_config.yml`, the site omits note downloads.
 
 | Output | Role |
 | --- | --- |

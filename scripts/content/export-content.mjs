@@ -26,8 +26,10 @@ export async function exportContent(root, { pdf: buildPdf = true } = {}) {
   const origin = config.url.replace(/\/$/, '') + (config.baseurl || '');
   const pdfScript = path.join(root, 'scripts/content/pdf/export.py');
   const generatorHash = buildPdf ? await pdfGeneratorHash(root) : null;
-  const files = (await Promise.all(['_posts', '_notes'].map(dir => walk(path.join(contentRoot, dir))))).flat().filter(file => file.endsWith('.md')).sort();
-  const notebooks = (await Promise.all((await walk(path.join(contentRoot, '_notebooks'))).filter(f => f.endsWith('.md')).map(async file => frontmatter(await fs.readFile(file, 'utf8')).data)));
+  const articleDirs = config.publish_library === false ? ['_posts'] : ['_posts', '_notes'];
+  const files = (await Promise.all(articleDirs.map(dir => walk(path.join(contentRoot, dir))))).flat().filter(file => file.endsWith('.md')).sort();
+  const notebookFiles = config.publish_library === false ? [] : await walk(path.join(contentRoot, '_notebooks'));
+  const notebooks = await Promise.all(notebookFiles.filter(f => f.endsWith('.md')).map(async file => frontmatter(await fs.readFile(file, 'utf8')).data));
   const downloads = {}, jobs = [];
   const temp = path.join(root, '.preview/exports');
   for (const file of files) {

@@ -13,7 +13,7 @@ On this page: [Workflow](#from-draft-to-publication) · [Edit](#edit-existing-co
 ## From draft to publication
 
 1. Write the draft in Obsidian, including body images.
-2. Add its source path and publication settings to `config/obsidian-imports.yml` using the [post](#add-a-blog-post) or [note](#add-a-note) procedure below.
+2. Add its source path and publication settings to `config/obsidian-imports.yml` using the [blog post procedure](#add-a-blog-post).
 3. In the site terminal, run `npm run content:sync`. This copies the selected notes and attachments and prepares Markdown downloads and link-preview images.
 4. Create a banner and thumbnail using the [image prompts](artwork-prompts.md#how-to-use), then [save and assign the files](banner-design.md#save-the-files).
 5. Run `npm run content:sync` again, then `npm run content:exports` to generate PDFs. Check the local page, list entry, and downloads, then follow [Publishing](development.md#publishing).
@@ -29,8 +29,8 @@ If that settings block contains `obsidian_import`, the file is generated. Find t
 | Content | File to edit | After saving |
 | --- | --- | --- |
 | Imported post or note | Original vault note for text; its entry in `config/obsidian-imports.yml` for publication settings | `npm run content:sync` |
-| Directly authored post or note | Its file in `content/_posts/` or `content/_notes/` | The preview rebuilds automatically; run `npm run content:exports` when updating PDFs |
-| Notebook | Its file in `content/_notebooks/` | The preview rebuilds automatically |
+| Directly authored post | Its file in `content/_posts/` | The preview rebuilds automatically. Run `npm run content:exports` when updating PDFs |
+| Unpublished notebook or directly authored notebook note | Its file in `content/_notebooks/` or `content/_notes/` | Run `npm run validate` to check the source metadata |
 
 Do not edit generated copies; the next import replaces them. Keep `date`, `lang_ref`, and `permalink` unchanged when updating published content. For directly authored items, update `last_modified_at` inside their front matter. Imported update dates follow [these rules](content-workflow.md#metadata-and-timestamps).
 
@@ -72,11 +72,12 @@ Do not add an import entry pointing to this directly authored file.
 
 ## Create a notebook
 
+Notebook and note sources remain in the repository. The public site and normal local preview omit the Library, including its index, notebook pages, and individual notes.
+
 1. Copy `docs/templates/notebook.md` to `content/_notebooks/en/your-notebook-en.md`. Replace `your-notebook` with a short notebook name.
 2. Open the copy in a text editor. In its top `---` block, replace the example title, description, topics, dates, `notebook_id`, `lang_ref`, and source credit. Set `permalink` to `/library/your-notebook/` using the same short name.
 3. Write the introduction below the closing `---`. Add a banner and thumbnail using [the notebook image instructions](banner-design.md#directly-authored-post-note-or-notebook).
 4. Save the file. In the site terminal, run `npm run validate` (`npm.cmd run validate` in PowerShell).
-5. With the preview running, refresh <http://127.0.0.1:4000/library/> and open the new notebook. It can exist before any notes are added.
 
 In the notebook's top settings block, use `status: in_progress` while working and `status: complete` when finished. Set `topics` there; individual notes do not have topics. Update `last_modified_at` when the introduction or status changes. The displayed update date also includes changes to its notes.
 
@@ -120,9 +121,9 @@ Replace the example paths, date, title, description, and IDs. Under `metadata:`,
 
 Give each note a unique positive integer `order` within that notebook and language. Values `10`, `20`, and `30` leave room to insert `15`; readers see consecutive chapter numbers. An optional `module: "Part I"` line under `metadata:` labels a group of consecutive notes. `math: true` enables formulas.
 
-Save the configuration and run `npm run content:sync` in the site terminal. Open the local Library list, the notebook, then the note. Check its position, navigation, images, and downloads, including the source credit in the downloads.
+Save the configuration and run `npm run content:sync` in the site terminal. Check the imported Markdown at the configured destination.
 
-For a directly authored note, copy `docs/templates/note.md` to `content/_notes/en/your-notebook-your-topic-en.md`. Edit the copy's top `---` settings and body, then save; the running preview rebuilds it. Run `npm run content:exports` in the site terminal to generate its PDF.
+For a directly authored note, copy `docs/templates/note.md` to `content/_notes/en/your-notebook-your-topic-en.md`. Edit the copy's top `---` settings and body. Run `npm run validate` in the site terminal to check its metadata and notebook assignment.
 
 ## Add numbered references
 

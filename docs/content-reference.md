@@ -118,7 +118,7 @@ Artwork sizes, composition, and assignment examples: [Artwork](banner-design.md)
 
 Translations use separate files in the corresponding `en/` or `ru/` collection folder and share `lang_ref`. Translated notebooks also share `notebook_id`; each language has its own notes and order values. Import IDs are distinct per file and allow lowercase letters, digits, and hyphens only.
 
-The main English sections are at `/`, `/blog/`, `/library/`, `/publications/`, and `/links/`; Russian sections start at `/ru/`. Existing blog articles retain their published URLs. Library URL prefixes and notebook/note relationships are validated by [the content validator](../scripts/site/validate-content.mjs).
+The main English sections are at `/`, `/blog/`, `/publications/`, and `/links/`. Russian sections start at `/ru/`. The Library is unpublished. Its retained sources still use the notebook and note relationships described above.
 
 ## Dates and visibility
 

@@ -54,7 +54,7 @@ These entries can appear beside the source files in a local checkout. Their pres
 
 ## Content and page sources
 
-The project's `collections_dir` setting in `_config.yml` points to `content/`. Eleventy collects Markdown files from its `_posts`, `_notebooks`, and `_notes` subfolders. Each document lives under its `lang` folder; create a language folder when adding its first document.
+The project's `collections_dir` setting in `_config.yml` points to `content/`. The public build includes blog posts. The repository also retains notebook and note sources for the unpublished Library. Each document lives under its `lang` folder.
 
 ```text
 content/

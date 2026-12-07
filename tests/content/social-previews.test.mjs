@@ -47,4 +47,6 @@ test('preview generation rasterizes SVGs, copies photos, changes URLs with image
   assert.deepEqual(changed['/assets/photo.png'], index['/assets/photo.png']);
   await write('content/_notes/en/one.md', '---\nimage: /assets/../../private.png\n---\n');
   await assert.rejects(buildSocialPreviews(root), /escapes its root/);
+  await write('_config.yml', 'collections_dir: content\npublish_library: false\n');
+  assert.deepEqual(await buildSocialPreviews(root), changed, 'A hidden note is skipped and a cover shared with a published post stays available');
 });

@@ -6,6 +6,10 @@ lang_ref: note-example-first
 notebook: example
 order: 1
 module: Foundations
+image: /assets/images/banners/agentic-ai.svg
+image_dark: /assets/images/banners/agentic-ai-dark.svg
+preview_image: /assets/images/banners/agentic-ai-preview.svg
+preview_image_dark: /assets/images/banners/agentic-ai-preview-dark.svg
 math: true
 permalink: /library/example/first/
 ---

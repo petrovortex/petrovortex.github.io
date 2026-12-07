@@ -39,7 +39,15 @@ export default async function (config) {
   }
   config.addCollection('pages', api => api.getFilteredByGlob('pages/**/*.{html,njk,xml}'));
   for (const ignored of ['README.md', 'docs/**', 'scripts/**', 'config/**', 'tests/**', 'vendor/**', 'node_modules/**', '.preview/**', '.github/**', 'assets/**']) config.ignores.add(ignored);
-  config.addPassthroughCopy('assets');
+  if (settings.publish_library === false) {
+    for (const source of ['pages/*/library.html', content + '/_notes/**', content + '/_notebooks/**']) config.ignores.add(source);
+    // The retired section's artwork shares the public banner and social-image folders.
+    config.addPassthroughCopy('assets', { filter: [
+      '**', '!images/{banners,social}/{library,efficient-ml}{.,-}*', '!downloads/note-*',
+    ] });
+  } else {
+    config.addPassthroughCopy('assets');
+  }
   config.ignores.add('resume/archive/**');
   config.ignores.add('resume/applications/**');
   config.ignores.add('resume/*.{md,html,njk,xml}');

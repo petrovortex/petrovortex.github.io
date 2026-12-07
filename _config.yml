@@ -8,3 +8,4 @@ timezone: Europe/Moscow
 lang: en
 # Shared source directory for Eleventy and the content tools.
 collections_dir: content
+publish_library: false

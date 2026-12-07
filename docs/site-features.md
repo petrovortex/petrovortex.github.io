@@ -12,51 +12,45 @@ Internal links stay in the current tab. External links, including CV links, open
 
 The theme follows the device preference initially. The header toggle stores a light/dark preference in the current browser. A small startup script applies it before the page paints; theme controls still work when persistent storage is unavailable.
 
-At widths up to 860 CSS pixels, Blog and Library stay in the header. Publications, Links, language, and theme controls move into a compact dropdown, with a divider before the controls. Opening it does not move the page. Below 360 pixels, Blog and Library also move into the menu; the name and menu button remain visible. Escape, clicking outside, or tabbing out closes the menu.
+At widths from 360 to 860 CSS pixels, Blog stays in the header. Publications, Links, language, and theme controls move into a compact menu, with a divider before the controls. Below 360 pixels, Blog also moves into the menu. Escape, clicking outside, or tabbing out closes the menu.
 
 The footer rainbow switch is temporarily hidden. To show it again, remove `hidden` from the `span` around `.rainbow-toggle` in `_layouts/default.html`. Previously saved rainbow accents still apply in light and dark mode.
 
 ## Sorting and topics
 
-Blog and Library share these options:
+Readers can sort blog posts by the following fields.
 
 | Option | Ordering |
 | --- | --- |
 | Newest | Creation `date`, descending; default |
-| Recently updated | `last_modified_at`, descending, with `date` as fallback; notebooks include their notes' updates |
+| Recently updated | `last_modified_at`, descending, with `date` as fallback |
 | Most viewed | View count, descending |
 | Most liked | Like count, descending |
 | Title: A–Z | Locale-aware title order |
 
 Popularity ties use newer creation dates; equal dates fall back to the stable ID. Unavailable counts sort after available counts and display a dash. Live count updates can reorder results, but reordering waits while a reader is using a control inside the list.
 
-Blog topics come from post `tags`; Library topics come from notebook `topics`. Their vocabularies are independent. The topic menu is alphabetized, searchable, scrollable, and supports multiple selections. A result matches **any** selected topic. Search only narrows the menu; it does not clear selections.
+Blog topics come from post `tags`. The topic menu is alphabetized, searchable, scrollable, and supports multiple selections. A result matches **any** selected topic. Search only narrows the menu; it does not clear selections.
 
-Selections use repeated `?topic=...` parameters and `?sort=...`, so filtered views can be shared and browser Back restores them. Legacy `?tag=...` links still work. Inside a notebook, notes always follow the author's `order`; there are no chapter sort or topic controls.
+Selections use repeated `?topic=...` parameters and `?sort=...`, so filtered views can be shared and browser Back restores them. Legacy `?tag=...` links still work.
 
-Posts and notebooks use consistent list separators, dedicated thumbnails, and views/likes/share controls. Sorting and filtering need JavaScript; content and ordinary navigation remain available without it.
+Each post in the list has its own thumbnail and controls for views, likes and sharing. Sorting and filtering require JavaScript.
 
 ## Reading navigation
 
-Posts and notes share the reader layout. The desktop table of contents follows the current `##` section and reveals its `###` subsections. On a narrow screen, contents start collapsed. Section links reveal folded content.
+On a blog post, the desktop table of contents follows the current `##` section and reveals its `###` subsections. On a narrow screen, contents start collapsed. Section links reveal folded content.
 
 Rendered formulas can be clicked or focused and activated with Enter/Space to copy their original Markdown: `$...$` for inline math and `$$...$$` for display math. TeX commands and line breaks are preserved. A pointer cursor and tooltip indicate the action; formulas keep their normal appearance. Keyboard focus has the standard outline. Clipboard success uses a brief toast; blocked clipboard access opens selectable source text.
 
-Notes add breadcrumbs, notebook contents, and previous/next links in the authored sequence. Original source links appear in the notebook's collapsed Notebook materials menu. Each post/note offers its own PDF and Markdown editions; note downloads retain the notebook's source attribution. See [exports](content-workflow.md#downloadable-editions) for their contents and limits.
+Readers can download posts in PDF and Markdown formats. See [exports](content-workflow.md#downloadable-editions) for their contents and limits.
 
-Imported posts and notes list external sources in order of first mention. Each source has one entry with a ↩ for each place it appears. Selecting an arrow opens the section containing that mention. Authors can give a source its full title in Obsidian or write a footnote with additional citation details. See [Add numbered references](author-guide.md#add-numbered-references).
+Imported posts list external sources in order of first mention. Each source has one entry with a ↩ for each place it appears. Selecting an arrow opens the section containing that mention. Authors can give a source its full title in Obsidian or write a footnote with additional citation details. See [Add numbered references](author-guide.md#add-numbered-references).
 
 Wide tables scroll horizontally within the article. Readers can swipe, use the scrollbar, or focus the table region with Tab and scroll with the arrow keys.
 
 ## Views and likes
 
-| Content | Firebase path |
-| --- | --- |
-| Blog post | `posts/<lang_ref>` |
-| Note | `posts/library--<lang_ref>` |
-| Notebook | `posts/course--<lang_ref>` |
-
-Translations share counts. The Library row and its notebook page also share counts. Visiting a list does not increment an article/notebook view; opening the reading or notebook page does.
+Each blog post stores its counts at `posts/<lang_ref>` in Firebase. Translations share counts. A view is recorded when a reader opens a post.
 
 Views and likes are deduplicated using browser storage. There are no visitor accounts and no unlike action. Clearing storage resets local deduplication, so these are interaction counts, not verified unique-person analytics. The store synchronizes repeated controls, preserves views when liking, and allows failed writes to be retried. A statistics failure does not block reading or navigation.
 
